@@ -1,9 +1,6 @@
 # WUTArch
-Assembly language project
 
 Projekt własnej architektury procesora z 8-bitową ścieżką danych i 16-bitową przestrzenią adresową, obejmujący CPU, model VHDL, asembler, testy oraz projekt i wykonanie PCB.
-
-Dokumentacja robocza na podstawie `WUTArch.xlsx`. Zachowano ustalenia, propozycje oraz niedokończone fragmenty; nie stanowi jeszcze ostatecznej specyfikacji ISA.
 
 ## Spis treści
 
@@ -21,8 +18,6 @@ Dokumentacja robocza na podstawie `WUTArch.xlsx`. Zachowano ustalenia, propozycj
 
 ### Pierwotne założenia (Rejestry)
 
-Zestawienie dostępu z pierwszego arkusza; szczegółową realizację rozwija kolejna tabela.
-
 | Skrót | Rozmiar [bit] | Przeznaczenie | Dowolny zapis | Dowolny odczyt | Cel operacji ALU | Ustawianie i kasowanie pojedynczych bitów |
 | --- | --- | --- | --- | --- | --- | --- |
 | `A` | 8 | Akumulator - na nim przeprowadzane są wszystkie operacje arytmetyczne i logiczne | TAK | TAK | TAK | NIE |
@@ -30,7 +25,7 @@ Zestawienie dostępu z pierwszego arkusza; szczegółową realizację rozwija ko
 | `PC` | 16 | Program Counter - przechowuje aktualny adres wykonywanej instrukcji | Pośrednio - skokami | Pośrednio - przy przerwaniu stary adres kopiowany do pary XY | NIE | NIE |
 | `STS` | 4 | Rejestr statusu - przechowuje stan procesora i flagi | NIE | Pośrednio - skokami warunkowymi | NIE | TAK |
 
-W tym arkuszu odnotowano decyzję o rezygnacji z dodatkowego rejestru `B`, pomimo dostępnego miejsca w opcodach.
+Zrezygnowano z dodatkowego rejestru `B`, pomimo dostępnego miejsca w opcodach.
 
 ### Flagi statusu
 
@@ -62,7 +57,7 @@ Rejestr jawny jest bezpośrednio dostępny dla programisty, a niejawny — ukryt
 
 ## Format instrukcji
 
-Według arkusza „Format Instrukcji” pierwszy bajt składa się z 6 bitów kodu operacji oraz 2 bitów wyboru źródła adresu. Numeracja bitów jest zgodna z arkuszem.
+Pierwszy bajt składa się z 6 bitów kodu operacji oraz 2 bitów wyboru źródła adresu.
 
 | Bajt | Bity (numeracja arkusza) | Pole | Znaczenie |
 | --- | --- | --- | --- |
@@ -80,11 +75,11 @@ Arkusz „Cykle” opisuje trzy warianty długości instrukcji:
 | Absolutne | 3 | `ADRH`, następnie `ADRL` z instrukcji |
 | Połowicznie indeksowane | 2 | `ADRH` z instrukcji; `ADRL` z rejestru `X` |
 
-Znaczenie wartości 0 i 1 bitów `x`, `y` nie jest określone w arkuszu. Opis tych pól wymaga uzgodnienia z trybem połowicznie indeksowanym.
+Znaczenie wartości 0 i 1 bitów `x`, `y` nie jest jeszcze określone. Opis tych pól wymaga uzgodnienia z trybem połowicznie indeksowanym.
 
 ## Lista instrukcji
 
-Kody poniżej przedstawiono jako ciągi sześciu bitów w kolejności kolumn 0–5 z arkusza. `-` w kolumnie flag oznacza brak modyfikowanych flag. `—` oznacza brak wpisu.
+Kody poniżej przedstawiono jako ciągi sześciu bitów. `-` w kolumnie flag oznacza brak modyfikowanych flag. `—` oznacza brak wpisu.
 
 ### Instrukcje ALU
 
@@ -259,7 +254,7 @@ Zgodnie z arkuszem „Przerwania”:
 
 ## Maszyna stanów
 
-TODO — opis sposobu wykonywania instrukcji przez procesor pozostaje do opracowania. Szczegóły dotychczas rozpisanych operacji znajdują się w sekcji [Cykle wykonania](#cykle-wykonania).
+TODO. Szczegóły dotychczas rozpisanych operacji znajdują się w sekcji [Cykle wykonania](#cykle-wykonania).
 
 ## Układy logiczne serii 74
 
@@ -308,7 +303,7 @@ Robocza lista kandydatów; brak wpisu nie oznacza, że dany element nie istnieje
 | `nxor2` | — | — | — | — |
 | `*gal` | — | — | — | — |
 
-Źródło wskazane w arkuszu: [74 Series IC Data Sheet Index](https://www.scribd.com/document/24942654/74-Series-IC-Data-Sheet-Index).
+Źródło: [74 Series IC Data Sheet Index](https://www.scribd.com/document/24942654/74-Series-IC-Data-Sheet-Index).
 
 ## Podział pracy
 
